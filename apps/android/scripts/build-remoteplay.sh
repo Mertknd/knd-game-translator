@@ -1,12 +1,6 @@
 #!/bin/zsh
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Nino contributors
-#
-# PS5 Remote Play C kütüphanesini (chiaki-ng v1.10.1) ve bağımlılıklarını (OpenSSL libcrypto, json-c, libevent,
-# miniupnpc) Android NDK ile, kaynaktan ve statik olarak derler. Hiçbir şey indirmez: kaynaklar NinoCore'un
-# resmî depolardan aldığı kopyadır (NINO_RP_VENDOR, varsayılan ~/Desktop/NinoCore/NinoRemotePlay/Vendor).
-#   ./scripts/build-remoteplay.sh [arm64-v8a x86_64 ...]   (varsayılan: arm64-v8a)
-# Çıktı: apps/android/.remoteplay/<abi>/{include,lib}. Uygulamanın CMake'i buradan bağlar.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
@@ -14,9 +8,10 @@ VENDOR=${NINO_RP_VENDOR:-$HOME/Desktop/NinoCore/NinoRemotePlay/Vendor}
 NDK=${ANDROID_NDK_HOME:-$HOME/Library/Android/sdk/ndk/27.0.12077973}
 API=26
 PY=${NINO_PYTHON:-$HOME/Desktop/NinoCore/NinoRemotePlay/.tools/venv/bin/python}
-JOBS=$(sysctl -n hw.ncpu)
+JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu)
 TOOLCHAIN=$NDK/build/cmake/android.toolchain.cmake
-BIN=$NDK/toolchains/llvm/prebuilt/darwin-x86_64/bin
+HOST_TAG=$([[ $(uname -s) == "Darwin" ]] && echo "darwin-x86_64" || echo "linux-x86_64")
+BIN=$NDK/toolchains/llvm/prebuilt/$HOST_TAG/bin
 if (( $# )); then ABIS=("$@"); else ABIS=(arm64-v8a); fi
 
 [[ -d $VENDOR/chiaki-ng/lib ]] || { echo "chiaki-ng kaynağı yok: $VENDOR"; exit 1; }
@@ -36,7 +31,6 @@ for abi in $ABIS; do
     -DCMAKE_TOOLCHAIN_FILE=$TOOLCHAIN -DANDROID_ABI=$abi -DANDROID_PLATFORM=android-$API
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     -DCMAKE_FIND_ROOT_PATH=$PREFIX -DCMAKE_PREFIX_PATH=$PREFIX
-    # Android'de pthread libc'nin içinde; CMake'in Threads denemesi NDK ile tutmuyor.
     -DCMAKE_THREAD_LIBS_INIT=-pthread -DCMAKE_HAVE_THREADS_LIBRARY=1 -DCMAKE_USE_PTHREADS_INIT=1 -DThreads_FOUND=TRUE)
 
   if [[ ! -f $PREFIX/lib/libcrypto.a ]]; then
@@ -68,7 +62,6 @@ for abi in $ABIS; do
     echo "   miniupnpc tamam"
   fi
 
-  # chiaki-ng C çekirdeği: arayüz, ses, kol, FFmpeg kapalı; curl şifrelemesiz.
   BUILD=$WORK/chiaki
   env -u PKG_CONFIG_PATH PKG_CONFIG_LIBDIR=$PREFIX/lib/pkgconfig:$PREFIX/share/pkgconfig PKG_CONFIG_SYSROOT_DIR= \
   cmake -S $VENDOR/chiaki-ng -B $BUILD $COMMON \
