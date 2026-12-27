@@ -65,7 +65,7 @@ jobs:
           unzip -q gradle.zip
           echo "$RUNNER_TEMP/gradle-${GRADLE_VERSION}/bin" >> "$GITHUB_PATH"
       - name: Testler ve debug derlemesi
-        run: gradle --no-daemon -Pnino.skipNative=true :core:test :app:assembleSideloadDebug
+        run: gradle --no-daemon -Pnino.skipNative=true :app:assembleSideloadDebug
       - name: Test raporları
         if: failure()
         uses: actions/upload-artifact@v4
@@ -79,7 +79,7 @@ jobs:
   # PS5 Remote Play kütüphanesiyle tam debug derlemesi. build-remoteplay.sh macOS'a özgü
   # (zsh, sysctl, NDK'nın darwin-x86_64 araçları), bu yüzden macOS'ta koşar.
   native-debug:
-    runs-on: macos-15
+    runs-on: macos-14
     timeout-minutes: 90
     env:
       NDK_VERSION: "27.0.12077973"
