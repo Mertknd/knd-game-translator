@@ -1,1 +1,2 @@
 
+# Knd Game Translator
