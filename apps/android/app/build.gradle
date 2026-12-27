@@ -27,7 +27,7 @@ android {
     ndkVersion '27.0.12077973'
 
     defaultConfig {
-        applicationId 'com.ninotranslator.mobile'
+        applicationId 'com.knd.translator'
         minSdk 26
         targetSdk 36
         // Öntanımlı değerler yayındaki Android sürümünden (kod 60) büyük (kullanıcı kararı: 4.5.1); böylece düz bir derleme
@@ -63,7 +63,7 @@ android {
     flavorDimensions 'store'
     productFlavors {
         play { dimension 'store'; buildConfigField 'boolean', 'APK_UPDATES', 'false' }
-        sideload { dimension 'store'; buildConfigField 'boolean', 'APK_UPDATES', 'true' }
+        sideload { dimension 'store'; buildConfigField 'boolean', 'APK_UPDATES', 'false' }
     }
     buildTypes {
         release {
