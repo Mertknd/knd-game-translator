@@ -92,7 +92,7 @@ fun HomeTopBar(actions: @Composable RowScope.() -> Unit) {
                 Image(painterResource(R.drawable.nino_logo), null, Modifier.requiredSize(logo * 1.21f))
             }
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) { }, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text("Nino", fontSize = if (narrow) 21.sp else 24.sp, lineHeight = if (narrow) 23.sp else 26.sp,
+                Text("NKND", fontSize = if (narrow) 21.sp else 24.sp, lineHeight = if (narrow) 23.sp else 26.sp,
                     fontWeight = FontWeight.Bold, color = HomeDark.Text, maxLines = 1)
                 Text("GAME TRANSLATOR", fontSize = 8.sp, lineHeight = 10.sp, fontWeight = FontWeight.SemiBold,
                     letterSpacing = if (narrow) 1.6.sp else 2.2.sp, color = HomeDark.TextSecondary, maxLines = 1, softWrap = false)
@@ -199,7 +199,7 @@ fun HomeStrip(
                 model.language, model.engine)) {
                 is TranslationValue.PoolGame -> v.game
                 is TranslationValue.EngineName -> v.name
-                TranslationValue.Nino -> "Nino"
+                TranslationValue.Nino -> "KND"
             }
             StatusItem(if (live.running) StripTone.GOOD else StripTone.READY, stringResource(R.string.home_translation), tr,
                 onTranslation, Modifier.widthIn(max = 110.dp).onGloballyPositioned(onTranslationPlaced))
