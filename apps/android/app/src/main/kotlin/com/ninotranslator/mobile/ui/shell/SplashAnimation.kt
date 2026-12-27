@@ -144,7 +144,7 @@ fun SplashAnimation(
                     translationY = (1f - text.value) * 12.dp.toPx()
                 },
             ) {
-                Text("Nino", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = NinoColors.Ink)
+                Text("KND", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = NinoColors.Ink)
                 Spacer(Modifier.height(6.dp))
                 Text(stringResource(R.string.nino_games_now_in, languageName), fontSize = 15.sp, color = NinoColors.InkSecondary)
             }
