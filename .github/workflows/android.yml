@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - "apps/android/**"
-      - "apps/tv-web/src/fonts/**"
+      - "apps/tv-web/**"
       - "apps/windows/src/Nino.TvInstall/Samsung/ca/**"
       - "core/NinoRemotePlay/scripts/**"
       - "testdata/**"
@@ -79,6 +79,10 @@ jobs:
         with:
           path: apps/android/.remoteplay/arm64-v8a
           key: ${{ steps.rp.outputs.cache-primary-key }}
+      - name: TV paketlerini üret (LG ve Samsung)
+        run: |
+          python3 apps/tv-web/tools/package.py
+          ls -la apps/tv-web/dist
       - name: Debug derlemesi (yerel kütüphaneyle)
         working-directory: apps/android
         run: gradle --no-daemon :app:assembleSideloadDebug
