@@ -85,7 +85,7 @@ fun AboutSection() {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Image(painterResource(R.drawable.nino_logo), null, Modifier.size(88.dp).clip(RoundedCornerShape(20.dp)))
-        Text("Nino Game Translator", style = NinoType.Title, textAlign = TextAlign.Center)
+        Text("KND Translator", style = NinoType.Title, textAlign = TextAlign.Center)
         Text(BuildConfig.VERSION_NAME, fontSize = 13.sp, color = ninoColors.InkSecondary)
     }
     NinoTile(contentPadding = PaddingValues(0.dp), spacing = 0.dp) {
